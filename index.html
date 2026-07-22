@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy & Happy - G. Lakshmi Prasanna</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #8da37c; /* Calming sage green */
+            --secondary-color: #f7f9f4; /* Soft cream/green background */
+            --text-dark: #2c3e2e;
+            --card-bg: #ffffff;
+            --accent: #d88c7d; /* Soft terracotta for highlights */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 600px; /* Perfect for mobile viewing */
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 10px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .bp-tips {
+            background: var(--card-bg);
+            padding: 15px;
+            border-left: 5px solid var(--accent);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .bp-tips h3 {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .meal-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .meal-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .meal-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .meal-time {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .time-badge {
+            font-size: 0.8rem;
+            background: var(--secondary-color);
+            padding: 3px 8px;
+            border-radius: 10px;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        .meal-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .meal-desc {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>For My Supermom, <br>G. Lakshmi Prasanna</h1>
+        <p>Your daily guide to feeling energetic, healthy, and loved.</p>
+    </header>
+
+    <div class="bp-tips">
+        <h3>❤️ Heart Health Notes</h3>
+        <p>• Avoid added table salt; use lemon or roasted cumin powder for flavor.<br>
+           • Skip pickles and papads entirely.<br>
+           • Drink plenty of water during your office hours (10 AM - 5 PM).<br>
+           • Feeling tired is normal when working so hard! These meals are designed to give you slow-release energy.</p>
+    </div>
+
+    <!-- Day Selector -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showDay('weekday')">Mon - Fri (Office Days)</button>
+        <button class="tab-btn" onclick="showDay('weekend')">Sat - Sun (Rest Days)</button>
+    </div>
+
+    <!-- WEEKDAY PLAN -->
+    <div id="weekday" class="meal-section active">
+        <div class="meal-card">
+            <div class="meal-time">☀️ Breakfast <span class="time-badge">Before 10:00 AM</span></div>
+            <div class="meal-title">Quick Protein Boost</div>
+            <div class="meal-desc">
+                <strong>Option 1:</strong> 2 boiled egg whites + 1 whole wheat plain dosa/chapati + 1 Apple or Banana (Potassium helps BP!).<br><br>
+                <strong>Option 2:</strong> A bowl of oats cooked in milk with a handful of almonds and a pinch of cinnamon (no sugar).
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-time">💼 Lunch (Packed) <span class="time-badge">At Office</span></div>
+            <div class="meal-title">Sustained Energy</div>
+            <div class="meal-desc">
+                1 cup of cooked brown rice or millets.<br>
+                1 small bowl of Chicken Curry (Cooked with less oil, tomatoes, and ginger-garlic paste instead of heavy masalas and salt).<br>
+                1 bowl of Cucumber & Carrot slices (eaten before the rice).
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-time">🍵 Evening Snack <span class="time-badge">5:30 PM (Return)</span></div>
+            <div class="meal-title">Post-Work Refresh</div>
+            <div class="meal-desc">
+                1 cup of Green Tea or normal tea (less sugar).<br>
+                A handful of roasted Makhana (fox nuts) lightly tossed in a drop of ghee and pepper (no salt). This instantly helps with fatigue!
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-time">🌙 Dinner <span class="time-badge">By 8:00 PM</span></div>
+            <div class="meal-title">Light & Easy Digestion</div>
+            <div class="meal-desc">
+                2 Phulkas (dry rotis) with a bowl of warm Dal (lentils) or Palak (Spinach) curry. <br><br>
+                <em>Note: Try to finish dinner at least 2 hours before your 10:00 PM sleep time for better rest.</em>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEKEND PLAN -->
+    <div id="weekend" class="meal-section">
+        <div class="meal-card">
+            <div class="meal-time">☀️ Breakfast <span class="time-badge">Relaxed Morning</span></div>
+            <div class="meal-title">Comforting Start</div>
+            <div class="meal-desc">
+                2 Idlis with sambar (load the sambar with veggies like drumstick and pumpkin, use very little salt).
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-time">🍛 Lunch <span class="time-badge">1:30 PM</span></div>
+            <div class="meal-title">Special Non-Veg Meal</div>
+            <div class="meal-desc">
+                Grilled or lightly pan-fried Fish (Fish is rich in Omega-3, excellent for heart/BP!) marinated in turmeric and lemon.<br>
+                Served with 1 cup of rice and a large portion of mixed vegetable salad.
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-time">🌙 Dinner <span class="time-badge">By 8:00 PM</span></div>
+            <div class="meal-title">Warm & Cozy</div>
+            <div class="meal-desc">
+                A large bowl of Chicken Clear Soup (boiled with veggies, ginger, and garlic). Very light on the stomach and comforting for the body.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Made with ❤️ by Vyshnav for the best mom.
+    </footer>
+
+    <script>
+        function showDay(dayId) {
+            // Remove active class from all buttons and sections
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.meal-section').forEach(sec => sec.classList.remove('active'));
+            
+            // Add active class to clicked button and target section
+            event.target.classList.add('active');
+            document.getElementById(dayId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
